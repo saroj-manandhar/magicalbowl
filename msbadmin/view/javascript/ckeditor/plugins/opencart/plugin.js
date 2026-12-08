@@ -18,6 +18,13 @@ CKEDITOR.plugins.add('opencart', {
 
 						$('body').append(html);
 
+						// In full-screen (Maximize) mode CKEditor puts the editor at z-index 9995,
+						// above Bootstrap's modal (1055), so the image manager opened behind it.
+						// Lift the modal and its backdrop above the maximized editor.
+						$('#modal-image').css('z-index', 10010).one('shown.bs.modal', function() {
+							$('.modal-backdrop').last().css('z-index', 10005);
+						});
+
 						$('#modal-image').modal('show');
 					},
 					error: function(xhr, ajaxOptions, thrownError) {
