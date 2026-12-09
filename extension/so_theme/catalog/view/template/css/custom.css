@@ -4753,3 +4753,36 @@ body.information-information #content :is(ul, ol):not([class]) > li {
     display: list-item;
     list-style: inherit;
 }
+
+/* =======================================================
+   Specifications (Display) tables typed in CKEditor
+   Bootstrap reboot puts <caption> at the bottom and sets
+   td/th border-width:0, which hides the inner cell borders
+   and ignores the table's border="1" attribute. Make it
+   look like it does in the admin editor.
+   ======================================================= */
+.product-specifications table {
+    border-collapse: collapse;
+    max-width: 100%;
+    margin: 10px 0;
+}
+.product-specifications table caption {
+    caption-side: top;
+    text-align: center;
+    font-weight: 700;
+    color: #333;
+    padding: 0 0 6px;
+}
+.product-specifications table th,
+.product-specifications table td {
+    border: 1px solid #555;
+    padding: 4px 6px;
+    vertical-align: middle;
+}
+.product-specifications table th {
+    font-weight: 700;
+}
+.product-specifications table[border="0"] th,
+.product-specifications table[border="0"] td {
+    border: 0;
+}
